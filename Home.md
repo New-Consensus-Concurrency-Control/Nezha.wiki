@@ -42,7 +42,7 @@ possible, how will consensus be achieved?
     (2) If the leader puts the request into the late-buffer, the leader first modifies the deadline of the request to be larger than the last released request, and then puts it into the early-buffer. Afterwards, the log-modification messages are broadcast to the followers, which perform one of two actions: First, followers which put the request into early-buffer need to modify their deadline to keep consistent with the leader. Second, followers which put the request into late-buffer need to go through Step 9 to fetch the request first (or, rarely, fetch from the other replicas if the request is missing in their late-buffer due to packet drop), and then modify the deadline according to the log-modification message.
 
 
-* What if the leader does not the receive the request, will the request still be committed later?
+* What if the leader does not receive the request, will the request still be committed later?
 
     If the leader does not receive the request, then this request cannot be committed becasue our quorum check requires including the leader's reply. In that case, the client/proxy will timeout and retry the request with a new deadline. The retry is repeated until the leader can receive the request, so that the request can be committed finally.  Nezha maintains at-most-once semantics at replicas to properly handle duplicate requests (see Sec 5.5).
 
