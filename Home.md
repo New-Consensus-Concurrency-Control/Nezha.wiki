@@ -15,11 +15,11 @@
 
 * Why do you conduct both closed-loop tests and open-loop tests. What is the difference between them?
 
-    Closed-loop tests are considered as the traditional approach to evaluating consensus protocols and applied by most prior works. But recently, open-loop tests gain more attention when some researchers begin to review the consensus protocols (e.g., [EPaxos Revisited](https://www.usenix.org/system/files/nsdi21-tollman.pdf)).
-    We have explained the two test methods in Sec 8.1 (Evaluation method paragraph).
-     Open-loop tests are considered more realistic and consensus protocols, which have performed well in closed-loop tests, may show performance degradation in open-loop tests (e.g., NOPaxos and Fast Paxos). 
+    Closed-loop tests are considered as the traditional method to evaluate consensus protocols and are applied by most prior works. But recently, open-loop tests gain more attention when some researchers begin to revisit the consensus protocols (e.g., [EPaxos Revisited](https://www.usenix.org/system/files/nsdi21-tollman.pdf)).
+    We have explained the two methods in Sec 8.1 (Evaluation method paragraph).
+     Open-loop tests are considered more realistic. Some consensus protocols, which have performed well in closed-loop tests, may show performance degradation in open-loop tests (e.g., NOPaxos and Fast Paxos). 
 
-    Besides, while evaluating consensus protocols in WAN setting, the latency can be very large (hundreds of milliseconds). Therefore, it costs a large number of closed-loop clients to saturate the throughput of the protocols. Compared with the closed-loop tests, open-loop tests, which only need to maintain a small number of clients, become more economic. 
+    Besides, while consensus protocols are evaluated in WAN setting, the latency can be very large (hundreds of milliseconds). Therefore, it costs a large number of closed-loop clients to saturate the throughput of the protocols. Compared with the closed-loop tests, open-loop tests, which only need to maintain a small number of clients, become more economic. 
 
 
 *   How does performance change/degrade as clock bounds loosen?
@@ -34,7 +34,7 @@ receive it in their late buffer. Is such a scenario not possible? If
 possible, how will consensus be achieved?
 
 
-    It is possible and consensus can still be achieved. Specifically, there are two cases.
+    It is possible but consensus can still be achieved. Specifically, there are two cases.
 
 
     (1) If the leader puts it in early-buffer, the leader will make those followers, who have put the request into late-buffers, to pick it back from their late-buffers. These followers go through Step 9 in the slow path figure (Figure 5). Followers who have accepted the request in their early-buffers do not go through Step 9.
