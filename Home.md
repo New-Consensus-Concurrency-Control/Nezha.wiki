@@ -27,6 +27,11 @@
     When clocks become bad, the throughput performance will not be affected thanks to our proxy design, but latency will become worse. In our [technical report](https://arxiv.org/abs/2206.03285)(Appendix D),
     we have analyzed and quantified the latency performance change as the clock accuracy degrades.  
 
+*  When does the replica modify the deadline for the incoming requests?
+
+    On the leader replica, when the incoming request's deadline is smaller than the last released request, then the leader will modify its deadline to be a larger value in order to satisfy the consistent ordering requirement (refer to Step 3 in Figure 5).
+
+    On the follower replicas, they will also modify the deadlines of some requests if they find their log-lists are inconsistent with the leader's log-list after receiving leader's log-modification messages. 
 
 *  What happens
 when some replicas receive the request in their early buffer and the others
